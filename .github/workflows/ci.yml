@@ -1,0 +1,17 @@
+name: Validate Compose
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CPU stack
+        run: docker compose --env-file .env.example config --quiet
+      - name: Validate NVIDIA GPU override
+        run: docker compose --env-file .env.example -f docker-compose.yml -f docker-compose.gpu.yml config --quiet
